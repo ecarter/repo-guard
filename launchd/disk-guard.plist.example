@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  disk-guard: hourly free-space check (disk-guard.sh). Notifies once when the
+  home volume drops below 15 GiB free (Time Machine's floor) and once when it
+  recovers; exits 1 while below. Install with the commands in README.md, which
+  fill in HOME and REPO.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.disk-guard</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPO/disk-guard.sh</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>HOME/Library/Logs/repo-guard/disk-guard.log</string>
+  <key>StandardErrorPath</key>
+  <string>HOME/Library/Logs/repo-guard/disk-guard.log</string>
+</dict>
+</plist>

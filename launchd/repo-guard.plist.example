@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  repo-guard: daily git integrity check of every repository under the roots in
+  ~/.config/repo-guard/roots, or ~/src (repo-guard.sh). 07:30. Notifies and
+  exits 1 on any failure. Install with the commands in README.md, which fill in
+  HOME and REPO. Keep REPO out of ~/Documents: TCC blocks LaunchAgents there.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.repo-guard</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPO/repo-guard.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>ProcessType</key>
+  <string>Standard</string>
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>HOME/Library/Logs/repo-guard/repo-guard.log</string>
+  <key>StandardErrorPath</key>
+  <string>HOME/Library/Logs/repo-guard/repo-guard.log</string>
+</dict>
+</plist>
